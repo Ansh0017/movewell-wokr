@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Move Well | Smart Physiotherapy Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#22c55e;
+  --green-dark:#16a34a;
+  --bg:#041f17;
+  --glass:rgba(255,255,255,.14);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins;
+}
+
+body{
+  background:var(--bg);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ===== INTRO CINEMATIC ===== */
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:radial-gradient(circle at top,#34d399,#041f17 70%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#intro canvas{
+  position:absolute;
+  inset:0;
+}
+
+#intro h1{
+  font-size:5rem;
+  font-weight:900;
+  letter-spacing:8px;
+  text-shadow:0 0 40px rgba(34,197,94,.9);
+  animation:logoPop 2.5s ease forwards;
+}
+
+@keyframes logoPop{
+  from{opacity:0;transform:scale(.6)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* ===== SITE ===== */
+#site{
+  display:none;
+}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:linear-gradient(135deg,#ffffff,#ecfdf5);
+  padding:18px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+
+.logo{
+  font-size:2rem;
+  font-weight:900;
+  color:var(--green);
+}
+
+header{
+  padding:170px 8% 150px;
+  background:
+    linear-gradient(135deg,rgba(22,163,74,.85),rgba(5,46,35,.9)),
+    url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74');
+  background-size:cover;
+  background-position:center;
+  text-align:center;
+}
+
+header h2{
+  font-size:4.2rem;
+  font-weight:900;
+  margin-bottom:22px;
+  text-shadow:0 6px 30px rgba(0,0,0,.45);
+}
+
+header p{
+  font-size:1.15rem;
+  max-width:900px;
+  margin:auto;
+  opacity:.95;
+}
+
+section{
+  padding:120px 8%;
+}
+
+h3{
+  text-align:center;
+  font-size:2.9rem;
+  font-weight:800;
+  margin-bottom:70px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:38px;
+}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));
+  border-radius:30px;
+  padding:34px;
+  backdrop-filter:blur(18px);
+  box-shadow:0 25px 50px rgba(0,0,0,.45);
+  transition:.45s ease;
+}
+
+.card:hover{
+  transform:translateY(-18px) scale(1.02);
+}
+
+.card img{
+  width:100%;
+  border-radius:20px;
+  margin-bottom:16px;
+}
+
+.card h4{
+  font-size:1.25rem;
+  margin-bottom:6px;
+}
+
+input,button{
+  width:100%;
+  padding:16px;
+  border-radius:18px;
+  border:none;
+  margin-top:14px;
+  font-size:1rem;
+}
+
+button{
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+}
+
+iframe{
+width:100%;
+height:220px;
+border:none;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+footer{
+  padding:50px;
+  text-align:center;
+  background:#03130e;
+  color:#bbf7d0;
+}
+/* ===== BMI RESULT STYLE ===== */
+
+.bmiBox{
+margin-top:18px;
+padding:18px;
+border-radius:20px;
+background:#06352a;
+text-align:center;
+}
+
+.bmiNumber{
+font-size:2.4rem;
+font-weight:900;
+color:#22c55e;
+}
+
+.bmiStatus{
+font-size:1.4rem;
+margin-top:8px;
+font-weight:700;
+color:#86efac;
+}
+
+.bmiAdvice{
+margin-top:18px;
+padding:18px 22px;
+font-size:1.15rem;
+font-weight:500;
+line-height:1.7;
+
+background:linear-gradient(135deg,rgba(34,197,94,.15),rgba(16,185,129,.08));
+
+border-radius:16px;
+border-left:6px solid #22c55e;
+
+box-shadow:0 10px 25px rgba(0,0,0,.35);
+
+text-align:left;
+}
+
+.bmiIcon{
+width:48px;
+margin-top:8px;
+opacity:.95;
+}
+
+/* BMI RANGE TABLE */
+
+.bmiRange{
+margin-top:20px;
+font-size:.9rem;
+background:rgba(255,255,255,.08);
+padding:12px;
+border-radius:14px;
+}
+
+.rangeRow{
+display:flex;
+justify-content:space-between;
+padding:6px 0;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+/* ===== UI IMPROVEMENTS ===== */
+
+/* Page reveal animation */
+#site{
+  display:none;
+  animation:siteFade 1s ease forwards;
+}
+
+@keyframes siteFade{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+/* Card glow effect */
+.card:hover{
+  transform:translateY(-18px) scale(1.02);
+  box-shadow:0 35px 70px rgba(34,197,94,.35);
+}
+
+/* Button animation */
+button{
+  transition:.35s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 10px 30px rgba(34,197,94,.5);
+}
+
+/* Result animation */
+.resultReveal{
+  animation:fadeResult .7s ease;
+}
+
+@keyframes fadeResult{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+  html{
+scroll-behavior: smooth;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="intro">
+  <canvas id="particles"></canvas>
+  <h1>MOVE&nbsp;WELL</h1>
+</div>
+
+<!-- MAIN SITE -->
+<div id="site">
+
+<nav>
+  <div id="userGreeting"></div>
+  <div class="logo">Move Well</div>
+  <div style="display:flex;gap:28px;align-items:center">
+    <a href="#home" style="text-decoration:none;font-weight:600;color:#065f46">Home</a>
+    <a href="#bmi" style="text-decoration:none;font-weight:600;color:#065f46">BMI</a>
+    <a href="#pain" style="text-decoration:none;font-weight:600;color:#065f46">Pain Relief</a>
+    <a href="#exerciseSection" style="text-decoration:none;font-weight:600;color:#065f46">Exercises</a>
+    <button style="padding:10px 18px;border-radius:20px;border:none;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;font-weight:700" onclick="location.href='login.html'">
+      Get Started
+    </button>
+  </div>
+</nav>
+
+<header>
+<h2>Smart Full-Body Physiotherapy</h2>
+<p>At-home recovery platform combining BMI analysis, lifestyle guidance and pain-specific physiotherapy programs.</p>
+</header>
+
+<section id="bmi">
+<h3>Body Health & BMI</h3>
+<div class="grid">
+<div class="card">
+<input id="height" placeholder="Height (cm)">
+<input id="weight" placeholder="Weight (kg)">
+<button onclick="calcBMI()">Analyze Health</button>
+<div id="bmiOut"></div>
+</div>
+</div>
+</section>
+
+<section id="pain">
+<h3>Select Pain Area</h3>
+
+<select id="painLevel" style="padding:12px;border-radius:10px;margin-bottom:30px;">
+<option value="low">Low Pain</option>
+<option value="moderate">Moderate Pain</option>
+<option value="severe">Severe Pain</option>
+</select>
+
+<div id="painGrid" class="grid"></div>
+</section>
+
+<section id="exerciseSection">
+<h3 id="exerciseTitle"></h3>
+<div id="exerciseGrid" class="grid"></div>
+</section>
+
+<footer>
+© Move Well | Educational Physiotherapy Assistant
+
+<p style="margin-top:14px;font-size:.85rem;opacity:.7;max-width:600px;margin-left:auto;margin-right:auto">
+This platform provides educational physiotherapy guidance only.
+For serious injuries or persistent pain, consult a qualified healthcare professional.
+</p>
+
+</footer>
+
+</div>
+
+<script>
+
+/* ========== PARTICLE INTRO ANIMATION ========== */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+
+for(let i=0; i<120; i++){
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2 + 1,
+    speed: Math.random() * 1.5 + 0.5
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "rgba(134,239,172,.9)";
+
+  particles.forEach(function(p){
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+
+    p.y += p.speed;
+    if(p.y > canvas.height){
+      p.y = 0;
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+setTimeout(function(){
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("site").style.display = "block";
+},3500);
+
+
+/* ========== PAIN DATA ========== */
+
+const painData = [
+{
+  area:'Neck',
+  image:'https://images.pexels.com/photos/4506206/pexels-photo-4506206.jpeg', 
+  videos:['2NOsE-VPpkE','x0XA44Jds6o']
+},
+{
+  area:'Shoulder',
+  image:'https://cdn.pixabay.com/photo/2016/03/27/21/16/man-1281562_1280.jpg',
+  videos:['Vq9C0A2RZTk','lhRr5ZtKJwU']
+},
+{
+  area:'Upper Back',
+  image:'https://cdn.pixabay.com/photo/2017/08/06/10/33/back-2599905_1280.jpg',
+  videos:['kqnua4rHVVA','CO3racIlTcg']
+},
+{
+  area:'Lower Back',
+  image:'https://cdn.pixabay.com/photo/2016/03/27/07/32/man-1282232_1280.jpg',
+  videos:['CO3racIlTcg','9SKuFe2SERs']
+},
+{
+  area:'Hip',
+  image:'https://cdn.pixabay.com/photo/2016/11/29/03/53/fitness-1866570_1280.jpg',
+  videos:['7JzvC3f0V0A','0G7nJY3cS0g']
+},
+{
+  area:'Knee',
+  image:'https://cdn.pixabay.com/photo/2017/03/27/14/56/knee-2176404_1280.jpg',
+  videos:['Zr3aK7zUL9E','8BcPHWGQO44']
+},
+{
+  area:'Ankle',
+  image:'https://cdn.pixabay.com/photo/2016/11/29/03/53/running-1866572_1280.jpg',
+  videos:['QZrDHO3YlEc','dYxZt6nU4lY']
+},
+{
+  area:'Foot',
+  image:'https://cdn.pixabay.com/photo/2016/03/27/21/16/feet-1281563_1280.jpg',
+  videos:['QZrDHO3YlEc','8BcPHWGQO44']
+}
+];
+
+
+const painGrid = document.getElementById("painGrid");
+const exerciseGrid = document.getElementById("exerciseGrid");
+const exerciseTitle = document.getElementById("exerciseTitle");
+
+painData.forEach(function(item){
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <img src="${item.image}">
+    <h4>${item.area}</h4>
+  `;
+
+  card.onclick = function(){
+    exerciseTitle.innerText = item.area + " Recovery Exercises";
+    exerciseGrid.innerHTML = "";
+
+    item.videos.forEach(function(videoID){
+
+      const videoCard = document.createElement("div");
+      videoCard.className = "card";
+
+      const painLevel = document.getElementById("painLevel").value;
+
+let instruction = "";
+
+if(painLevel === "low"){
+instruction = "• Repeat 12–15 times • Move slowly • Maintain good posture";
+}
+
+else if(painLevel === "moderate"){
+instruction = "• Repeat 8–10 times • Gentle movement only • Avoid sudden motion";
+}
+
+else{
+instruction = "• Do very light stretches • Stop if pain increases • Consider medical advice";
+}
+
+videoCard.innerHTML =
+`
+<iframe src="https://www.youtube.com/embed/${videoID}" allowfullscreen></iframe>
+
+<p style="margin-top:10px;font-size:.9rem;opacity:.9">
+${instruction}
+</p>
+`;
+      exerciseGrid.appendChild(videoCard);
+    });
+
+    document.getElementById("exerciseSection")
+            .scrollIntoView({behavior:'smooth'});
+  };
+
+  painGrid.appendChild(card);
+});
+
+
+/* ========== BMI FUNCTION ========== */
+
+function calcBMI(){
+
+ const h = height.value / 100;
+ const w = weight.value;
+
+ if(!h || !w){
+  bmiOut.innerHTML = "Please enter height and weight.";
+  return;
+ }
+
+ const bmi = (w/(h*h)).toFixed(1);
+
+ let status = "";
+ let advice = "";
+ let icon = "";
+
+ if(bmi < 18.5){
+  status = "Underweight";
+  advice = "Your body may need more nutrition and strength building exercises.";
+  icon = "https://cdn-icons-png.flaticon.com/512/2922/2922510.png";
+ }
+
+ else if(bmi < 25){
+  status = "Healthy";
+  advice = "Great! Maintain your balanced diet and regular exercise.";
+  icon = "https://cdn-icons-png.flaticon.com/512/2922/2922656.png";
+ }
+
+ else if(bmi < 30){
+  status = "Overweight";
+  advice = "Focus on cardio exercises and balanced calorie intake.";
+  icon = "https://cdn-icons-png.flaticon.com/512/2922/2922561.png";
+ }
+
+ else{
+  status = "Obese";
+  advice = "Consider regular physical activity and medical guidance for weight control.";
+  icon = "https://cdn-icons-png.flaticon.com/512/2922/2922571.png";
+ }
+
+ bmiOut.innerHTML = `
+<div class="resultReveal">
+   <div class="bmiNumber">${bmi}</div>
+   <div class="bmiStatus">${status}</div>
+   <div class="bmiAdvice">${advice}</div>
+</div>
+`;
+const userName = localStorage.getItem("moveWellUser");
+
+if(userName){
+document.getElementById("userGreeting").innerText =
+"Hello, " + userName;
+}
+}
+
+</script>
+
+</body>
+</html>
